@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: return-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: return-service
+  template:
+    metadata:
+      labels:
+        app: return-service
+    spec:
+      containers:
+      - name: return-service
+        image: return-service:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8052
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: return-service
+spec:
+  type: NodePort
+  selector:
+    app: return-service
+  ports:
+    - port: 8052
+      targetPort: 8052
+      nodePort: 30003
